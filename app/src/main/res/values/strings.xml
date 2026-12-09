@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">大肥鱼账本</string>
+    <string name="accessibility_summary">用于在支付成功页面兜底识别账单</string>
+    <string name="accessibility_description">大肥鱼账本需要读取屏幕上"支付成功"页面的文字，以便在微信/支付宝通知缺失时补记这笔账。仅在本机解析，不会上传任何内容。</string>
+    <string name="notification_listener_label">大肥鱼账本 · 读取支付通知</string>
+    <string name="widget_title_default">余额</string>
+    <string name="widget_no_budget">未设预算</string>
+    <string name="widget_sub_default">本月已用 ¥0.00</string>
+    <string name="widget_today_default">今日 ¥0.00</string>
+</resources>
