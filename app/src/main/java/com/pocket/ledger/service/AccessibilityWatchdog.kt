@@ -99,6 +99,10 @@ object AccessibilityWatchdog {
             if (enabled) {
                 if (!wasEnabled) prefs.edit { putBoolean(KEY_NL_WAS_ENABLED, true) }
                 if (prefs.getBoolean(KEY_NL_ALERTED, false)) prefs.edit { putBoolean(KEY_NL_ALERTED, false) }
+                // 权限开着但服务没连上：Android 14 侧载「受限设置」的典型表现
+                if (!LedgerNotificationListener.connected && PermissionDoctor.shouldAlert(context)) {
+                    PermissionDoctor.notifyListenerDead(context)
+                }
                 return
             }
             if (!wasEnabled) return

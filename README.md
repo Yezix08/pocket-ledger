@@ -1,11 +1,11 @@
-# 大肥鱼账本 (Pocket Ledger) v1.15.4
+# 大肥鱼账本 (Pocket Ledger) v1.15.9
 
 纯本地记账 App，为 OPPO K15 Pro（ColorOS 16 / Android 16）构建；**同样适配 iQOO / vivo（OriginOS）等所有 Android 8+ 机型**。无网络权限、无广告、无云同步。
 
-- 包名 `com.pocket.ledger` · 版本 `1.15.4 (versionCode 29)` · 安装包 8.34 MB
+- 包名 `com.pocket.ledger` · 版本 `1.15.9 (versionCode 34)` · 安装包 8.34 MB
 - minSdk 26 / **targetSdk 36（Android 16）**
-- 安装包：`dist/大肥鱼账本-1.15.4.apk`
-  - SHA-256：`8BBAF610286C978F7EF7E04A6F3049781468F191092EF963D451528C3F56939F`
+- 安装包：`dist/大肥鱼账本-1.15.9.apk`
+  - SHA-256：`B2BFFDF6D2C66BF74C26DBDB4627CAE75D41229FF25DFD91C777B91C8C629750`
 - 签名与旧版相同，可直接覆盖安装，数据保留。
 
 ---

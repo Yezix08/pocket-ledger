@@ -34,6 +34,7 @@ class LedgerNotificationListener : NotificationListenerService() {
         super.onListenerConnected()
         connected = true
         Log.i(TAG, "listener connected, active=${activeNotifications?.size ?: 0}")
+        PermissionDoctor.markConnected(applicationContext)
         // 记住曾经连上过，之后被系统关掉才能提醒
         AccessibilityWatchdog.markNotificationListenerEnabled(applicationContext)
         AccessibilityWatchdog.ensureScheduled(applicationContext)
@@ -55,6 +56,7 @@ class LedgerNotificationListener : NotificationListenerService() {
         val source = when (pkg) {
             PKG_WECHAT -> TxSource.AUTO_WECHAT
             PKG_ALIPAY -> TxSource.AUTO_ALIPAY
+            PKG_TAOBAO, PKG_TMALL, PKG_PDD -> TxSource.AUTO_OTHER
             else -> return
         }
         val text = NotificationTextExtractor.extract(notification.notification)
@@ -94,6 +96,9 @@ class LedgerNotificationListener : NotificationListenerService() {
         private const val TAG = "LedgerNotifListener"
         const val PKG_WECHAT = "com.tencent.mm"
         const val PKG_ALIPAY = "com.eg.android.AlipayGphone"
+        const val PKG_TAOBAO = "com.taobao.taobao"
+        const val PKG_TMALL = "com.tmall.wireless"
+        const val PKG_PDD = "com.xunmeng.pinduoduo"
 
         /** 监听服务当前是否真的连着（权限开着不代表服务活着） */
         @Volatile

@@ -369,6 +369,35 @@ fun SettingsScreen(
                 LiveStatusLine("通知使用权", com.pocket.ledger.service.Survival.isNotificationListenerEnabled(context))
                 LiveStatusLine("无障碍服务", perms.accessibility)
                 LiveStatusLine("通知监听已连接", com.pocket.ledger.service.LedgerNotificationListener.connected)
+                if (com.pocket.ledger.service.PermissionDoctor.looksRestricted(context)) {
+                    Text(
+                        "通知使用权已开，但监听服务没连上——多半是 Android 14 的“受限设置”。" +
+                            "点「申请监听权限」会在系统详情页触发授权提示；没有提示就点「应用信息」，" +
+                            "右上角 ⋮ → 允许受限制的设置，再回来点「重连通知监听」。",
+                        color = Color(0xFFFF8A80),
+                        fontSize = 10.sp,
+                        lineHeight = 15.sp,
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    TextButton(
+                        onClick = {
+                            com.pocket.ledger.service.PermissionDoctor.openNotificationListenerDetail(context)
+                        },
+                    ) {
+                        Text("申请监听权限（触发系统授权）", color = Mint, fontSize = 12.sp)
+                    }
+                    TextButton(
+                        onClick = {
+                            val cmd = "adb shell cmd notification allow_listener " +
+                                "com.pocket.ledger/com.pocket.ledger.service.LedgerNotificationListener"
+                            val cm = context.getSystemService(android.content.ClipboardManager::class.java)
+                            cm?.setPrimaryClip(android.content.ClipData.newPlainText("adb", cmd))
+                            android.widget.Toast.makeText(context, "ADB 命令已复制", android.widget.Toast.LENGTH_SHORT).show()
+                        },
+                    ) {
+                        Text("复制 ADB 授权命令", color = Cyan, fontSize = 12.sp)
+                    }
+                }
                 LiveStatusLine("常驻服务运行中", vm.keepAliveRunning())
                 Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                     TextButton(onClick = { com.pocket.ledger.service.Survival.requestIgnoreBattery(context) }) {
@@ -383,6 +412,17 @@ fun SettingsScreen(
                         },
                     ) {
                         Text("重连通知监听", color = Cyan, fontSize = 11.sp)
+                    }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                    TextButton(onClick = { com.pocket.ledger.service.PermissionDoctor.openAppDetails(context) }) {
+                        Text("应用信息（⋮）", color = Cyan, fontSize = 11.sp)
+                    }
+                    TextButton(onClick = { com.pocket.ledger.service.PermissionDoctor.openNotificationAccess(context) }) {
+                        Text("通知使用权", color = Cyan, fontSize = 11.sp)
+                    }
+                    TextButton(onClick = { com.pocket.ledger.service.PermissionDoctor.openAccessibility(context) }) {
+                        Text("无障碍设置", color = Cyan, fontSize = 11.sp)
                     }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {

@@ -459,6 +459,22 @@ class MoneyDatesTest {
     }
 
     @Test
+    fun `淘宝闪购支付通知能记账`() {
+        val p = PayParser.parse("淘宝 支付成功 实付 ¥12.90 淘宝闪购 订单", TxSource.AUTO_OTHER)
+        assertEquals(12.90, p.amount!!, 0.001)
+        assertEquals(TxType.EXPENSE, p.type)
+        assertEquals("购物", p.categoryName)
+    }
+
+    @Test
+    fun `拼多多支付通知能记账`() {
+        val p = PayParser.parse("拼多多 已付款 ¥9.90 订单已支付", TxSource.AUTO_OTHER)
+        assertEquals(9.90, p.amount!!, 0.001)
+        assertEquals(TxType.EXPENSE, p.type)
+        assertEquals("购物", p.categoryName)
+    }
+
+    @Test
     fun `已支付通知带了付款方式 仍然要记账`() {
         val p = PayParser.parse("微信支付 已支付 ¥12.50 付款方式：零钱 收款方：瑞幸咖啡", TxSource.AUTO_WECHAT)
         assertEquals(12.50, p.amount!!, 0.001)

@@ -40,6 +40,10 @@ class LedgerAccessibilityService : AccessibilityService() {
         val source = when (pkg) {
             LedgerNotificationListener.PKG_WECHAT -> TxSource.AUTO_WECHAT
             LedgerNotificationListener.PKG_ALIPAY -> TxSource.AUTO_ALIPAY
+            LedgerNotificationListener.PKG_TAOBAO,
+            LedgerNotificationListener.PKG_TMALL,
+            LedgerNotificationListener.PKG_PDD,
+            -> TxSource.AUTO_OTHER
             else -> return
         }
         val text = buildText(e)

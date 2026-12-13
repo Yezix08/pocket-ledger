@@ -9,7 +9,9 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.pocket.ledger.MainActivity
@@ -21,14 +23,28 @@ import com.pocket.ledger.R
  */
 class KeepAliveService : Service() {
 
+    private val handler = Handler(Looper.getMainLooper())
+    private val guard = object : Runnable {
+        override fun run() {
+            runCatching {
+                if (PermissionDoctor.shouldAlert(this@KeepAliveService, graceMs = 2 * 60 * 1000L)) {
+                    PermissionDoctor.notifyListenerDead(this@KeepAliveService)
+                }
+            }
+            handler.postDelayed(this, 60_000L)
+        }
+    }
+
     override fun onCreate() {
         super.onCreate()
         running = true
         startForegroundCompat()
+        handler.postDelayed(guard, 60_000L)
     }
 
     override fun onDestroy() {
         running = false
+        handler.removeCallbacks(guard)
         super.onDestroy()
     }
 

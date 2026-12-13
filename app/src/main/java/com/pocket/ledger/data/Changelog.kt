@@ -18,6 +18,35 @@ object Changelog {
 
     val entries: List<ChangelogEntry> = listOf(
         ChangelogEntry(
+            version = "1.15.9",
+            date = "2026-12-13",
+            fixed = listOf(
+                "新增淘宝、天猫、拼多多通知监听；之前只监听微信/支付宝，淘宝闪购和拼多多支付抓不到",
+            ),
+        ),
+        ChangelogEntry(
+            version = "1.15.8",
+            date = "2026-12-10",
+            added = listOf("权限体检新增「复制 ADB 授权命令」，系统详情页被弹回时可复制到电脑执行"),
+        ),
+        ChangelogEntry(
+            version = "1.15.7",
+            date = "2026-12-10",
+            added = listOf(
+                "新增「申请监听权限」按钮，直达通知监听详情页触发系统受限设置提示",
+                "适配应用信息页没有右上角 ⋮ 的 vivo 机型",
+            ),
+        ),
+        ChangelogEntry(
+            version = "1.15.6",
+            date = "2026-12-10",
+            added = listOf(
+                "权限体检：通知使用权已开但监听未连接时，提示去应用信息右上角 ⋮ 允许受限制的设置",
+                "应用信息 / 通知使用权 / 无障碍设置三个直达按钮",
+                "常驻后台每 60 秒检查监听，掉线发高优先级通知",
+            ),
+        ),
+        ChangelogEntry(
             version = "1.15.5",
             date = "2026-12-09",
             fixed = listOf("通知使用权改为精确匹配组件名，避免 debug 包被误判为已授权"),

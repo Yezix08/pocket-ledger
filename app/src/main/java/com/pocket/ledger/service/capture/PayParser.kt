@@ -314,7 +314,7 @@ object PayParser {
         // 地铁/公交/乘车码：直接归交通，不依赖商户名
         if (transitHints.any { haystack.contains(it) }) return "交通"
         for ((keywords, category) in DefaultData.merchantRules) {
-            if (keywords.any { merchant.contains(it, ignoreCase = true) }) return category
+            if (keywords.any { haystack.contains(it, ignoreCase = true) }) return category
         }
         return "其他"
     }
